@@ -51,8 +51,25 @@ function calculateCost(workload) {
 
   let paasRequired = traffic.map((rps) => requiredInstances(rps, config.paas.capacityRps));
   const paasIdealCompute = paasRequired.reduce((sum, count) => sum + count, 0) * config.paas.hourlyPrice * config.daysPerMonth;
+  let paasAvailable = 1;
+  let paasPending = 0;
+  let paasActualInstanceHoursPerDay = 0;
+  traffic.forEach((rps, hour) => {
+    paasAvailable += paasPending;
+    paasPending = 0;
+    const required = requiredInstances(rps, config.paas.capacityRps);
+    if (required > paasAvailable) {
+      paasPending = 1;
+    } else if (required < paasAvailable) {
+      paasAvailable = Math.max(config.minimumInstances, required);
+    }
+    paasActualInstanceHoursPerDay += paasAvailable;
+  });
+  const paasActualCompute = paasActualInstanceHoursPerDay * config.paas.hourlyPrice * config.daysPerMonth;
   const paas = {
     monthlyComputeCost: paasIdealCompute,
+    actualDelayedMonthlyComputeCost: paasActualCompute,
+    actualDelayedDailyComputeCost: paasActualInstanceHoursPerDay * config.paas.hourlyPrice,
     monthlyStorageCost: storageCost,
     monthlyTransferCost: transferCost,
     totalMonthlyCost: paasIdealCompute + storageCost + transferCost,

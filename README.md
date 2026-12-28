@@ -26,7 +26,7 @@ Additional charges: storage ₹2/GB-month; outbound transfer ₹5/GB. Target uti
 
 # Technical Architecture
 
-The Mermaid architecture source is `docs/architecture.mmd`.
+The Mermaid architecture source is `docs/architecture.mmd`. The generated diagram is `docs/architecture.png` when available.
 
 - **Frontend:** React.js and Vite on Vercel, a PaaS-like managed application host.
 - **Backend:** Node.js and Express REST API on Render, a PaaS-like managed application host.

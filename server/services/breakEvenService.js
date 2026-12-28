@@ -11,7 +11,9 @@ function calculateBreakEven({ monthlyCloudCost, months = 36, replacementCost = 0
   const cloud = [];
   const onPremise = [];
   for (let month = 1; month <= months; month += 1) {
-    const replacement = month > 36 ? replacementCost : 0;
+    const replacement = month > 36 && (month - 1) % 36 === 0
+      ? replacementCost
+      : 0;
     const cloudTotal = monthlyCloudCost * month;
     const onPremiseTotal = initialInvestment + monthlyOnPremise * month + replacement;
     cloud.push({ month, cumulativeCost: cloudTotal });
