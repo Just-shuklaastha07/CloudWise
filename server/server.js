@@ -30,7 +30,13 @@ function validateBody(req, res, next) {
 
 function localCommit() {
   try {
-    return require('child_process').execFileSync('git', ['rev-parse', '--short=7', 'HEAD'], { cwd: path.resolve(__dirname, '..'), encoding: 'utf8' }).trim();
+    return require('child_process')
+      .execFileSync('git', ['rev-parse', '--verify', '--short=7', 'HEAD'], {
+        cwd: path.resolve(__dirname, '..'),
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      })
+      .trim();
   } catch {
     return 'local-development';
   }
