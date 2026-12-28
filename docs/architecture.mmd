@@ -1,0 +1,22 @@
+flowchart LR
+  U[User Browser]
+  F[React + Vite on Vercel]
+  R[Express REST API on Render]
+  D[(MongoDB Atlas M0)]
+  REC[Recommendation Engine]
+  COST[Cost Engine]
+  EL[Elasticity Simulator]
+  OPT[Mixed-plan Optimizer]
+  BE[Break-even Engine]
+  ENV[Environment Variables]
+  AI[Optional AI API]
+  U -->|HTTPS| F
+  F -->|REST / JSON| R
+  R --> REC
+  R --> COST
+  R --> EL
+  R --> OPT
+  R --> BE
+  R --> D
+  ENV -.-> R
+  AI -.-> R
